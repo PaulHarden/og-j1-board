@@ -54,6 +54,9 @@
   ;; ensure orb-placer is spawned/killed as requested, debug menu is updated
   (when *debug-segment*
     (orb-placer-maintenance))
+
+  (check-eco-summon-inputs)
+  
   (none))
 
 (defun runs-on-orb-pickup ((parent process-tree))

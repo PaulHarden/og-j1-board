@@ -1,0 +1,41 @@
+(in-package goal)
+
+(defun spawn-eco-at-jak ((eco-type pickup-type))
+  (when *target*
+    (pickup-collectable!
+      (-> *target* fact)
+      eco-type
+      (-> *FACT-bank* eco-full-inc)
+      (the-as handle #f)
+      )
+    (case eco-type
+      (((pickup-type eco-red))
+      (sound-play "r-eco-pickup")
+      )
+      (((pickup-type eco-green))
+      (sound-play "g-eco-pickup")
+      )
+      (((pickup-type eco-yellow))
+      (sound-play "y-eco-pickup")
+      )
+      (((pickup-type eco-blue))
+      (sound-play "b-eco-pickup")
+      )
+    )
+  )
+  (none))
+
+(defun check-eco-summon-inputs ()
+  (when #|(and|# *target* #|(cpad-hold? 0 r1))|#
+    (cond
+      ((cpad-pressed? 0 up)
+       (spawn-eco-at-jak (pickup-type eco-red)))
+      ((cpad-pressed? 0 right)
+       (spawn-eco-at-jak (pickup-type eco-green)))
+      ((cpad-pressed? 0 down)
+       (spawn-eco-at-jak (pickup-type eco-yellow)))
+      ((cpad-pressed? 0 left)
+       (spawn-eco-at-jak (pickup-type eco-blue)))
+      )
+    )
+  (none))
