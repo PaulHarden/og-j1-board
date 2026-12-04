@@ -1,7 +1,7 @@
 (in-package goal)
 
 (defun spawn-eco-at-jak ((eco-type pickup-type))
-  (when *target*
+  (when (and *target* (not (paused?)))
     (pickup-collectable!
       (-> *target* fact)
       eco-type
